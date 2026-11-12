@@ -46,7 +46,6 @@ in
       gnumake
       signal-desktop
       xxd
-      zed-editor
     ];
   };
 
