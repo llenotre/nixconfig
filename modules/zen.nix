@@ -12,6 +12,9 @@
       setAsDefaultBrowser = true;
       policies = {
         DontCheckDefaultBrowser = true;
+        DisableTelemetry = true;
+        DisableFirefoxStudies = true;
+        DisablePocket = true;
         Permissions.Notifications.BlockNewRequests = true;
         # Passwords are handled by Proton Pass
         PasswordManagerEnabled = false;
@@ -36,11 +39,28 @@
           "browser.aboutwelcome.enabled" = false;
           # Translation stays available from the menu
           "browser.translations.automaticallyPopup" = false;
+          "browser.translations.alwaysTranslateLanguages" = "";
           "signon.autofillForms" = false;
+          # Form filling is handled by Proton Pass
+          "extensions.formautofill.addresses.enabled" = false;
+          "extensions.formautofill.creditCards.enabled" = false;
+          # Tracking
+          "privacy.globalprivacycontrol.enabled" = true;
+          "cookiebanners.service.mode" = 1;
+          "browser.urlbar.suggest.quicksuggest.sponsored" = false;
+          # Apply zoom level globally instead of per-site
+          "browser.zoom.siteSpecific" = false;
         };
         search = {
           force = true;
-          default = "qwant";
+          default = "startpage";
+          privateDefault = "startpage";
+          engines.startpage = {
+            name = "Startpage";
+            urls = [{ template = "https://www.startpage.com/sp/search?query={searchTerms}"; }];
+            iconMapObj."16" = "https://www.startpage.com/favicon.ico";
+            definedAliases = [ "@sp" ];
+          };
         };
       };
     };
