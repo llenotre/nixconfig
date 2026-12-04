@@ -71,6 +71,9 @@ in
     # Sway auto-picks scale 2 on HiDPI panels; force 100%
     output * scale 1
 
+    # Avoid double types due to the same keyboard being exposed as several types of keyboard
+    seat seat0 keyboard_grouping none
+
     # Sway does not read the xorg keyboard config, so mirror it here
     input * {
       xkb_layout ${config.services.xserver.xkb.layout}
@@ -97,19 +100,19 @@ in
     bindsym XF86AudioNext exec ${noctalia} msg media next
     bindsym XF86AudioPrev exec ${noctalia} msg media previous
 
-    bindsym $mod+o exec ${noctalia} msg panel-toggle session
+    bindsym --no-repeat $mod+o exec ${noctalia} msg panel-toggle session
 
     # Application shortcuts
-    bindsym $mod+t exec ${pkgs.alacritty}/bin/alacritty
-    bindsym --no-warn $mod+Return exec ${pkgs.alacritty}/bin/alacritty
-    bindsym --no-warn $mod+b exec ${zen}
-    bindsym $mod+c exec ${pkgs.gnome-calculator}/bin/gnome-calculator
-    bindsym XF86Calculator exec ${pkgs.gnome-calculator}/bin/gnome-calculator
+    bindsym --no-repeat $mod+t exec ${pkgs.alacritty}/bin/alacritty
+    bindsym --no-warn --no-repeat $mod+Return exec ${pkgs.alacritty}/bin/alacritty
+    bindsym --no-warn --no-repeat $mod+b exec ${zen}
+    bindsym --no-repeat $mod+c exec ${pkgs.gnome-calculator}/bin/gnome-calculator
+    bindsym --no-repeat XF86Calculator exec ${pkgs.gnome-calculator}/bin/gnome-calculator
     # $mod+b was the horizontal split; keep it reachable under Shift.
     bindsym $mod+Shift+b splith
 
-    bindsym --no-warn $mod+d exec ${config.programs.noctalia.package}/bin/noctalia msg panel-toggle launcher
-    bindsym --release Super_L exec ${config.programs.noctalia.package}/bin/noctalia msg panel-toggle launcher
+    bindsym --no-warn --no-repeat $mod+d exec ${config.programs.noctalia.package}/bin/noctalia msg panel-toggle launcher
+    bindsym --no-repeat --release Super_L exec ${config.programs.noctalia.package}/bin/noctalia msg panel-toggle launcher
   '';
 
   programs = {
