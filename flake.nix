@@ -30,6 +30,7 @@
         home-manager.nixosModules.home-manager
 
         ./modules/system.nix
+        ./modules/swap.nix
         ./modules/home.nix
         ./modules/zed.nix
         ./modules/zen.nix
