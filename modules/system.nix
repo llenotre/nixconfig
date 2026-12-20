@@ -56,6 +56,7 @@ in
       (elfBinutils "i686-elf")
       (elfBinutils "x86_64-elf")
       elfutils
+      gcc
       git
       gnumake
       grub2
