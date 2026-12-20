@@ -2,6 +2,13 @@
 let
   noctalia = "${config.programs.noctalia.package}/bin/noctalia";
   zen = "${config.home-manager.users.${username}.programs.zen-browser.finalPackage}/bin/zen-beta";
+  # `x86_64-elf-ld` and `i686-elf-ld` for Maestro
+  elfBinutils =
+    config:
+    (import pkgs.path {
+      localSystem = pkgs.stdenv.hostPlatform.system;
+      crossSystem = { inherit config; };
+    }).buildPackages.binutils-unwrapped;
 in
 {
   boot = {
@@ -33,19 +40,30 @@ in
     description = "Luc Lenôtre";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
+      # General apps
       alacritty
       btop
-      clang
-      claude-code
       curl
-      direnv
       discord
-      elfutils
-      git
       gnome-calculator
-      gnumake
       signal-desktop
       xxd
+
+      # Development tools
+      clang
+      claude-code
+      direnv
+      (elfBinutils "i686-elf")
+      (elfBinutils "x86_64-elf")
+      elfutils
+      git
+      gnumake
+      grub2
+      lld
+      mtools
+      qemu
+      rustup
+      xorriso
     ];
   };
 
