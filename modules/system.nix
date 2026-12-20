@@ -73,6 +73,11 @@ in
     wl-clipboard
   ];
 
+  fonts = {
+    packages = with pkgs; [ maple-mono.NF ];
+    fontconfig.defaultFonts.monospace = [ "Maple Mono NF" ];
+  };
+
   # Installs vim system-wide and sets EDITOR=vim
   programs.vim = {
     enable = true;
@@ -81,6 +86,8 @@ in
 
   # Sway config
   environment.etc."sway/config.d/50-local.conf".text = ''
+    font pango:Maple Mono NF 10
+
     # Disable swaybar to replace it with noctalia's bar
     bar bar-0 {
       mode invisible
