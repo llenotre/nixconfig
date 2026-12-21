@@ -20,7 +20,7 @@
         enable = true;
         settings.font = {
           normal.family = "Maple Mono NF";
-          size = 11;
+          size = 15;
         };
       };
 
