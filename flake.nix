@@ -40,6 +40,14 @@
   in
   {
     nixosConfigurations = {
+      maelle = mkSystem {
+        username = "luc";
+        hostname = "Maelle";
+        extraModules = [
+          ./modules/game.nix
+          ./modules/perso.nix
+        ];
+      };
       gustave = mkSystem {
         username = "luc";
         hostname = "Gustave";
