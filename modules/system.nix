@@ -71,6 +71,8 @@ in
   environment.systemPackages = with pkgs; [
     loupe
     wl-clipboard
+    # Backend of noctalia's `jonilchan/display-manager` plugin
+    (python3.withPackages (ps: [ ps.pillow ]))
   ];
 
   fonts = {
