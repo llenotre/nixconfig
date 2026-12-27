@@ -38,7 +38,7 @@ in
   users.users.${username} = {
     isNormalUser = true;
     description = "Luc Lenôtre";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "i2c" "networkmanager" "wheel" ];
     packages = with pkgs; [
       # General apps
       alacritty
@@ -68,7 +68,12 @@ in
     ];
   };
 
+  # External monitors expose no sysfs backlight, so their brightness is only
+  # reachable over DDC/CI
+  hardware.i2c.enable = true;
+
   environment.systemPackages = with pkgs; [
+    ddcutil
     loupe
     wl-clipboard
     # Backend of noctalia's `jonilchan/display-manager` plugin
