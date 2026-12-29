@@ -166,6 +166,12 @@ in
     };
   };
 
+  # Screen sharing fixup
+  systemd.user.services.noctalia.environment = {
+    XDG_SESSION_TYPE = "wayland";
+    XDG_CURRENT_DESKTOP = "sway";
+  };
+
   xdg.portal.wlr.settings.screencast = {
     chooser_type = "simple";
     chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
